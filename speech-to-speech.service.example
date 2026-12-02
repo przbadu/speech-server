@@ -1,0 +1,21 @@
+[Unit]
+Description=Hugging Face speech-to-speech server (Conduit Local Live voice)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/src/s2s-server/bin/speech-to-speech serve \
+  --llm_backend chat-completions \
+  --responses_api_base_url https://<YOUR_DASHBOARD>/api/plugins/conduit_push/local-live/v1 \
+  --responses_api_api_key <LOCAL_LIVE_KEY> \
+  --model_name conduit \
+  --stream_batch_sentences 1 \
+  --num_pipelines 2 \
+  --tts kokoro
+Restart=on-failure
+RestartSec=3
+MemoryMax=12G
+Nice=5
+
+[Install]
+WantedBy=default.target
